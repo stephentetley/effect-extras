@@ -10,9 +10,9 @@ pub mod EffectExtras.Fail {
 
     use IoError.ErrorKind
     use IoError.IoError
+    use jvm::Null
 
-    // An effect for error observable by "running" but not 
-    // observable within a "run" itself.
+    // An effect for error observable by "running" but not observable within a "run" itself.
     pub eff Fail[err: Type] {
         def report(err: err): Void
     }
@@ -96,20 +96,20 @@ pub mod EffectExtras.Fail {
 
     // Useful for Java interop
     pub def assertNotNull(x: a): Unit \ Fail[Unit] = 
-        if (not Object.isNull(x)) () else Fail.report(())
+        if (not Null.isNull(x)) () else Fail.report(())
 
     // Useful for Java interop
     pub def assertNotNullWithFail(err: err, x: a): Unit \ Fail[err] = 
-        if (not Object.isNull(x)) () else Fail.report(err)
+        if (not Null.isNull(x)) () else Fail.report(err)
 
 
     // Useful for Java interop - expression version of `assertNotNull`
     pub def returnNotNull(x: a): a \ Fail[Unit] =
-        if (not Object.isNull(x)) x else Fail.report(())
+        if (not Null.isNull(x)) x else Fail.report(())
 
     // Useful for Java interop - expression version of `assertNotNull`
     pub def returnNotNullWithFail(err: err, x: a): a \ Fail[err] =
-        if (not Object.isNull(x)) x else Fail.report(err)
+        if (not Null.isNull(x)) x else Fail.report(err)
 
 }
 

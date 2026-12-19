@@ -1,3 +1,6 @@
+### v0.9.0
+   Updated to depend on `jvm` library.
+
 ### v0.8.0
    `Fail` changed run with a proxy so the error type is visible to the
       Flix compiler.
