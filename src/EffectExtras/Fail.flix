@@ -12,7 +12,7 @@ pub mod EffectExtras.Fail {
     use IoError.IoError
     use jvm::Null
 
-    // An effect for error observable by "running" but not observable within a "run" itself.
+    // An effect for errors observable by "running" but not observable within a "run" itself.
     pub eff Fail[err: Type] {
         def report(err: err): Void
     }
@@ -93,6 +93,28 @@ pub mod EffectExtras.Fail {
         case Some(a)    => a 
         case None       => Fail.report(err)
     }
+
+    /// WARNING - this is not a "primitive" process within the error effect:
+    /// the handler is run and an error gets rethrow with the new message.
+    /// It might get removed
+    pub def swapError(err: err, f: Unit -> a \ ef): a \ ef + Fail[err] = 
+        let px: Proxy[err] = Proxy.Proxy;
+        match handleWithOption(px, f, ()) {
+            case Some(a) => a
+            case None    => report(err)
+        }
+
+    /// Note - I haven't been able to write a version where `upd` 
+    /// changes the error type that successfully type checks...
+    /// WARNING: this function uses a "rethrown" effect - it might get removed.
+    pub def mapError(upd: err -> err \ ef1, f: Unit -> a \ ef): a \ ef + ef1 + Fail[err] = 
+        let px: Proxy[err] = Proxy.Proxy;
+        let ans = handleWithResult(px, f, ());
+        match ans {
+            case Ok(a)    => a
+            case Err(err) => {let err1: err = upd(err); report(err1)}
+        }
+
 
     // Useful for Java interop
     pub def assertNotNull(x: a): Unit \ Fail[Unit] = 

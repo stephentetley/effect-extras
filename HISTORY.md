@@ -1,5 +1,7 @@
 ### v0.9.0
    Updated to depend on `jvm` library.
+   Added `swapError` and `mapError` to `Fail` (not sure about these, 
+      they may get removed)
 
 ### v0.8.0
    `Fail` changed run with a proxy so the error type is visible to the

@@ -56,5 +56,29 @@ pub mod TestFail {
         } with EffectExtras.Fail.runWithOption(px);
         Assert.assertEq(expected = None, ans)
 
+    @Test
+    pub def test06(): Unit \ { Assert, Logger } = 
+        let px: Proxy[String] = Proxy.Proxy;
+        let ans = run {
+            Logger.info("This is observable");
+            Fail.swapError("This is what you see", () -> Fail.report("fail1"));
+            Logger.info("This is not observable !!#'&%£^()[]!!");
+            1
+        } with EffectExtras.Fail.runWithResult(px);
+        Assert.assertEq(expected = Err("This is what you see"), ans)
+
+    @Test
+    pub def test07(): Unit \ { Assert, Logger } = 
+        let px: Proxy[String] = Proxy.Proxy;
+        let ans = run {
+            Logger.info("This is observable");
+            Fail.mapError(e -> "Failed: ${e}", () -> Fail.report("fail1"));
+            Logger.info("This is not observable !!#'&%£^()[]!!");
+            1
+        } with EffectExtras.Fail.runWithResult(px);
+        Assert.assertEq(expected = Err("Failed: fail1"), ans)
+
+
+
 
 }
